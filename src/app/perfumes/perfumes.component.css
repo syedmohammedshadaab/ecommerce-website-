@@ -1,0 +1,65 @@
+/* Card container */
+.perfume-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Image styling */
+.perfume-img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Card body */
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Buttons container */
+.card-body .d-flex {
+  margin-top: auto;
+}
+
+/* Optional: Hover effect */
+.perfume-card:hover {
+  transform: translateY(-5px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Toast container */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.5s ease-in-out;
+}
+
+.toast-container.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Success and error colors */
+.toast-container.success {
+  background-color: #28a745; /* green */
+}
+
+.toast-container.error {
+  background-color: #dc3545; /* red */
+}

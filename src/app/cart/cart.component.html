@@ -1,0 +1,82 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-bold text-primary">
+    🛒 Your Shopping Cart
+  </h2>
+
+  <!-- Empty Cart Message -->
+  <div *ngIf="cartItems.length === 0" class="text-center mt-5">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png"
+      width="120"
+      alt="Empty cart"
+      class="mb-3"
+    />
+    <h5>Your cart is empty 😢</h5>
+    <p class="text-muted">Add some perfumes to make it smell better!</p>
+    <a routerLink="/perfume" class="btn btn-primary mt-3">
+      <i class="bi bi-arrow-left"></i> Continue Shopping
+    </a>
+  </div>
+
+  <!-- Cart Items -->
+  <div *ngIf="cartItems.length > 0" class="row justify-content-center">
+    <div
+      class="col-md-4 mb-4"
+      *ngFor="let item of cartItems"
+      style="min-width: 300px"
+    >
+      <div class="card shadow-sm rounded-4 border-0 h-100">
+        <img
+          [src]="
+            item.imageUrl ||
+            item.imageurl ||
+            'https://placehold.co/300x200?text=No+Image'
+          "
+          class="card-img-top rounded-top-4"
+          alt="{{ item.name }}"
+        />
+
+        <div class="card-body text-center">
+          <h5 class="fw-semibold">{{ item.name }}</h5>
+          <p class="text-muted small">{{ item.description }}</p>
+
+          <p class="fw-bold text-success mb-2">
+            <i class="bi bi-cash-stack"></i>
+            {{ item.price | currency : "INR" }}
+          </p>
+
+          <button
+            class="btn btn-outline-danger btn-sm"
+            (click)="deleteItem(item.cartid)"
+          >
+            <i class="bi bi-trash"></i> Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Summary -->
+  <div
+    *ngIf="cartItems.length > 0"
+    class="text-center mt-4 p-4 bg-light rounded-4 shadow-sm"
+  >
+    <h4 class="fw-bold text-dark">
+      Total: {{ totalPrice | currency : "INR" }}
+    </h4>
+    <button class="btn btn-success mt-2 px-4">
+      <i class="bi bi-credit-card"></i> Proceed to Checkout
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    *ngIf="showToast"
+    class="toast align-items-center text-bg-success border-0 show position-fixed bottom-0 end-0 m-3"
+    role="alert"
+  >
+    <div class="d-flex">
+      <div class="toast-body">{{ toastMessage }}</div>
+    </div>
+  </div>
+</div>
