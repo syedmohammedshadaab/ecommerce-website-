@@ -50,7 +50,7 @@ export class CartComponent implements OnInit {
       this.cartService.deleteCartItem(cartId).subscribe({
         next: () => {
           this.cartItems = this.cartItems.filter(
-            (item) => item.cartid !== cartId
+            (item) => item.cartid !== cartId && item.cartId !== cartId
           );
           this.calculateTotal();
           this.showToastMessage('🗑️ Item removed successfully!');
@@ -62,12 +62,34 @@ export class CartComponent implements OnInit {
     }
   }
 
-  // ✅ Calculate total cart price
+  // ✅ Calculate total cart price (with quantity)
   calculateTotal(): void {
-    this.totalPrice = this.cartItems.reduce(
-      (total, item) => total + (item.price || 0),
-      0
-    );
+    this.totalPrice = this.cartItems.reduce((sum: number, item: any) => {
+      const quantity = item.quantity ?? 1;
+      const price = item.price ?? 0;
+      return sum + price * quantity;
+    }, 0);
+  }
+
+  // ✅ Update item quantity manually
+  updateQuantity(item: any, newQty: number): void {
+    if (newQty < 1) return;
+
+    const updatedItem = { ...item, quantity: newQty };
+
+    this.cartService
+      .updateCartItem(item.cartId || item.cartid, updatedItem)
+      .subscribe({
+        next: () => {
+          item.quantity = newQty;
+          this.calculateTotal();
+          this.showToastMessage(`🔁 Updated quantity for ${item.name}`);
+        },
+        error: (err) => {
+          console.error('Error updating quantity:', err);
+          alert('Failed to update quantity.');
+        },
+      });
   }
 
   // ✅ Show toast notification

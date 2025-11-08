@@ -1,95 +1,107 @@
-/* 🌸 Elegant Frosted Navbar */
-.perfume-navbar {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px);
-  transition: all 0.4s ease;
-  box-shadow: none;
+/* 🌅 Hero Carousel */
+.carousel-img {
+  height: 85vh;
+  object-fit: cover;
+  filter: brightness(0.75);
 }
 
-/* 🌈 When scrolled */
-.navbar-scrolled {
-  background: rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(0px);
-  transform: translateY(0);
+.text-shadow {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  color: var(--text-light);
 }
 
-/* Gradient brand */
-.text-gradient {
-  background: linear-gradient(90deg, #5b86e5, #36d1dc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Nav link hover effect */
-.nav-hover {
-  position: relative;
-  color: #333 !important;
-  transition: color 0.3s ease;
-}
-
-.nav-hover::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, #36d1dc, #5b86e5);
-  transition: width 0.3s ease;
-}
-
-.nav-hover:hover {
-  color: #007bff !important;
-}
-
-.nav-hover:hover::after {
-  width: 100%;
-}
-
-/* Active link */
-.active-link {
-  color: #007bff !important;
-  font-weight: 600;
-}
-
-/* Signup Button Hover */
-.hover-signup {
-  border: 2px solid #36d1dc !important;
-  color: #36d1dc !important;
-  transition: all 0.3s ease;
-}
-
-.hover-signup:hover {
-  background: linear-gradient(90deg, #36d1dc, #5b86e5);
-  color: white !important;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(91, 134, 229, 0.4);
-}
-
-/* Login Button Hover */
-.hover-login {
-  background: linear-gradient(90deg, #5b86e5, #36d1dc);
+.btn-gradient {
+  background: linear-gradient(90deg, var(--chamoisee), var(--tan));
   border: none;
+  color: var(--text-dark);
+  font-weight: 600;
   transition: all 0.3s ease;
 }
 
-.hover-login:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(91, 134, 229, 0.4);
+.btn-gradient:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(90deg, var(--tan), var(--almond));
 }
 
-/* Mobile Responsive */
-@media (max-width: 992px) {
-  .navbar-collapse {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    padding: 15px;
-  }
+/* 💎 Why Choose Us */
+section h3 {
+  letter-spacing: 1px;
+  color: var(--coffee);
+}
 
-  .nav-item {
-    text-align: center;
-    margin-bottom: 10px;
+.bg-light {
+  background-color: var(--almond) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-dark);
+}
+
+.bg-light:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 💬 Testimonial Section */
+.testimonial-section {
+  background: linear-gradient(90deg, var(--coffee), var(--raw-umber));
+  color: var(--text-light);
+  position: relative;
+  padding: 60px 20px;
+  border-radius: 20px 20px 0 0;
+}
+.testimonial-section h3 {
+  color: var(--almond); /* bright and readable on dark background */
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.6); /* subtle shadow for contrast */
+  font-weight: 700;
+}
+
+.testimonial-section blockquote p {
+  line-height: 1.6;
+  font-size: 1.15rem;
+  color: var(--almond);
+}
+
+blockquote-footer {
+  display: block;
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 10px;
+  color: var(--almond);
+}
+
+blockquote-footer cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--almond);
+}
+
+/* Carousel item animation */
+.carousel-item {
+  transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-item-next,
+.carousel-item-prev,
+.carousel-item.active {
+  display: block;
+}
+
+/* Buttons inside testimonial */
+.testimonial-section .btn-gradient {
+  margin-top: 15px;
+}
+
+/* 📱 Mobile spacing */
+@media (max-width: 768px) {
+  blockquote p {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+  blockquote-footer {
+    font-size: 0.9rem;
+  }
+  .btn-gradient {
+    padding: 8px 16px;
+    font-size: 0.9rem;
   }
 }

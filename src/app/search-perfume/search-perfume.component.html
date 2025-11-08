@@ -1,7 +1,7 @@
 <div class="container mt-5 perfume-container">
-  <h2 class="text-center mb-4 fw-bold text-gradient">🔍 Search Perfumes</h2>
+  <h2 class="text-center mb-5 fw-bold text-gradient">Search Perfumes</h2>
 
-  <!-- Search Filters -->
+  <!-- 🔹 Search Filters -->
   <div
     class="d-flex flex-wrap justify-content-center align-items-center gap-3 mb-5 p-3 bg-light rounded-4 shadow-sm"
   >
@@ -10,11 +10,11 @@
       <i class="bi bi-search text-primary fs-5"></i>
       <input
         type="text"
-        class="form-control"
+        class="form-control border-primary shadow-sm"
         placeholder="Search by name"
         [(ngModel)]="searchName"
         (input)="applyFilters()"
-        style="width: 200px"
+        style="width: 220px"
       />
     </div>
 
@@ -48,39 +48,81 @@
     </div>
   </div>
 
-  <!-- Perfume Cards -->
+  <!-- 🔹 Perfume Cards -->
   <div class="row justify-content-center">
     <div class="col-md-4 mb-4" *ngFor="let p of filteredPerfumes">
       <div
-        class="card shadow-sm border-0 rounded-4 h-100 perfume-card overflow-hidden"
+        class="card perfume-card shadow-sm h-100 border-0 rounded-4 overflow-hidden position-relative"
       >
-        <img
-          [src]="p.imageUrl || 'https://placehold.co/300x200?text=No+Image'"
-          class="card-img-top perfume-img"
-          alt="{{ p.name }}"
-        />
+        <!-- 🌟 New Launch Badge -->
+        <span
+          *ngIf="p.latestLaunch"
+          class="badge bg-danger new-launch-badge position-absolute top-0 end-0 m-2 px-3 py-2 rounded-pill shadow-sm"
+        >
+          🌟 New Launch
+        </span>
 
-        <div class="card-body text-center p-3">
-          <h5 class="card-title fw-semibold">{{ p.name }}</h5>
-          <p class="text-muted small mb-2">{{ p.description }}</p>
-          <p class="fw-bold text-primary mb-2">₹{{ p.price }}</p>
-          <p class="text-secondary mb-3">{{ p.gender }}</p>
+        <div class="position-relative overflow-hidden">
+          <img
+            [src]="
+              p.imageUrl ||
+              p.imageurl ||
+              'https://placehold.co/300x200?text=No+Image'
+            "
+            class="card-img-top perfume-img"
+            alt="{{ p.name }}"
+          />
+        </div>
 
-          <!-- ✅ Add to Cart button -->
-          <button
-            class="btn btn-outline-primary btn-sm"
-            (click)="addToCart(p)"
+        <div class="card-body text-center p-4">
+          <h5 class="card-title fw-semibold mb-2">{{ p.name }}</h5>
+          <p class="card-text text-muted small mb-3">{{ p.description }}</p>
+
+          <div
+            class="d-flex justify-content-center align-items-center mb-2 text-secondary"
           >
-            <i class="bi bi-cart-plus"></i> Add to Cart
-          </button>
+            <i class="bi bi-gender-ambiguous me-1"></i>
+            <strong>{{ p.gender }}</strong>
+          </div>
+
+          <p class="card-text fw-bold mb-3 text-theme-price">
+            <i class="bi bi-cash-stack me-1"></i>
+            {{ p.price | currency : "INR" }}
+          </p>
+
+          <div class="d-flex justify-content-center gap-2">
+            <button
+              class="btn btn-outline-primary btn-sm d-flex align-items-center"
+              (click)="addToCart(p)"
+            >
+              <i class="bi bi-cart-plus me-1"></i> Add to Cart
+            </button>
+            <!-- <button
+              class="btn btn-outline-secondary btn-sm d-flex align-items-center"
+            >
+              <i class="bi bi-eye me-1"></i> View
+            </button> -->
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Empty State -->
+  <!-- 🔹 Empty Message -->
   <div *ngIf="filteredPerfumes.length === 0" class="text-center mt-5">
     <h5>No perfumes found 😢</h5>
     <p class="text-muted">Try changing your search filters.</p>
+  </div>
+
+  <!-- 🔹 Toast -->
+  <div
+    class="toast-container"
+    [ngClass]="{
+      show: showToast,
+      success: toastType === 'success',
+      error: toastType === 'error'
+    }"
+  >
+    {{ toastMessage }}
   </div>
 </div>

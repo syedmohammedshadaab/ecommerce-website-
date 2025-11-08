@@ -1,7 +1,5 @@
 <div class="container mt-5 perfume-container">
-  <h2 class="text-center mb-5 fw-bold text-gradient">
-    ✨ Perfume Collection ✨
-  </h2>
+  <h2 class="text-center mb-5 fw-bold text-gradient">Perfume Collection</h2>
 
   <!-- Filter Section -->
   <div
@@ -43,15 +41,45 @@
         <option value="5000-10000">₹5000 - ₹10000</option>
       </select>
     </div>
+
+    <!-- ✅ Latest Launch Filter -->
+    <div class="form-check ms-2">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="latestLaunchCheck"
+        [(ngModel)]="showLatestOnly"
+        (change)="applyFilters()"
+      />
+      <label
+        class="form-check-label fw-semibold text-secondary"
+        for="latestLaunchCheck"
+      >
+        <i class="bi bi-stars text-warning me-1"></i> Latest Launch Only
+      </label>
+    </div>
   </div>
 
   <!-- Perfume Cards -->
   <div class="row justify-content-center">
     <div class="col-md-4 mb-4" *ngFor="let f of filteredPerfumes">
-      <div class="card perfume-card shadow-sm h-100 border-0 rounded-4 overflow-hidden">
+      <div
+        class="card perfume-card shadow-sm h-100 border-0 rounded-4 overflow-hidden position-relative"
+      >
+        <span
+          *ngIf="f.latestLaunch"
+          class="badge bg-danger new-launch-badge position-absolute top-0 end-0 m-2 px-3 py-2 rounded-pill shadow-sm"
+        >
+          🌟 New Launch
+        </span>
+
         <div class="position-relative overflow-hidden">
           <img
-            [src]="f.imageUrl || f.imageurl || 'https://placehold.co/300x200?text=No+Image'"
+            [src]="
+              f.imageUrl ||
+              f.imageurl ||
+              'https://placehold.co/300x200?text=No+Image'
+            "
             class="card-img-top perfume-img"
             alt="{{ f.name }}"
           />
@@ -61,13 +89,16 @@
           <h5 class="card-title fw-semibold mb-2">{{ f.name }}</h5>
           <p class="card-text text-muted small mb-3">{{ f.description }}</p>
 
-          <div class="d-flex justify-content-center align-items-center mb-2 text-secondary">
+          <div
+            class="d-flex justify-content-center align-items-center mb-2 text-secondary"
+          >
             <i class="bi bi-gender-ambiguous me-1"></i>
             <strong>{{ f.gender }}</strong>
           </div>
 
-          <p class="card-text fw-bold text-primary mb-3">
-            <i class="bi bi-cash-stack me-1"></i>{{ f.price | currency : "INR" }}
+          <p class="card-text fw-bold mb-3 text-theme-price">
+            <i class="bi bi-cash-stack me-1"></i>
+            {{ f.price | currency : "INR" }}
           </p>
 
           <div class="d-flex justify-content-center gap-2">
@@ -77,9 +108,11 @@
             >
               <i class="bi bi-cart-plus me-1"></i> Add to Cart
             </button>
-            <button class="btn btn-outline-secondary btn-sm d-flex align-items-center">
+            <!-- <button
+              class="btn btn-outline-secondary btn-sm d-flex align-items-center"
+            >
               <i class="bi bi-eye me-1"></i> View
-            </button>
+            </button> -->
           </div>
         </div>
       </div>
@@ -95,7 +128,11 @@
   <!-- Toast -->
   <div
     class="toast-container"
-    [ngClass]="{ show: showToast, success: toastType === 'success', error: toastType === 'error' }"
+    [ngClass]="{
+      show: showToast,
+      success: toastType === 'success',
+      error: toastType === 'error'
+    }"
   >
     {{ toastMessage }}
   </div>

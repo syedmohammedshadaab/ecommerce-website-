@@ -10,8 +10,11 @@ import { PerfumeService } from '../services/perfume.service';
 export class PerfumesComponent implements OnInit {
   perfume: any[] = [];
   filteredPerfumes: any[] = [];
+
+  // Filters
   searchGender: string = '';
   selectedPriceRange: string = '';
+  showLatestOnly: boolean = false; // ✅ new filter
 
   // Toast state
   showToast: boolean = false;
@@ -24,9 +27,11 @@ export class PerfumesComponent implements OnInit {
     this.getAllPerfumes();
   }
 
+  // ✅ Fetch all perfumes from backend
   getAllPerfumes(): void {
     this.perfumeService.getallperfume().subscribe({
       next: (data) => {
+        console.log('Perfume data:', data);
         this.perfume = data;
         this.filteredPerfumes = data;
       },
@@ -34,6 +39,7 @@ export class PerfumesComponent implements OnInit {
     });
   }
 
+  // ✅ Apply gender, price, and latest filters
   applyFilters(): void {
     let temp = [...this.perfume];
 
@@ -48,46 +54,88 @@ export class PerfumesComponent implements OnInit {
       temp = temp.filter((p) => p.price >= min && p.price <= max);
     }
 
+    if (this.showLatestOnly) {
+      temp = temp.filter((p) => p.latestLaunch === true);
+    }
+
     this.filteredPerfumes = temp;
   }
 
-  // Add perfume to cart with toast
+  // ✅ Add perfume to cart
   addtocart(perfume: any): void {
-    const uid = sessionStorage.getItem('uid');
+    const uidStr = sessionStorage.getItem('uid');
+    const uid = uidStr ? Number(uidStr) : null;
+
     if (!uid) {
-      this.showToastMessage('⚠️ Please log in to add items to your cart.', 'error');
+      this.showToastMessage(
+        '⚠️ Please log in to add items to your cart.',
+        'error'
+      );
       return;
     }
 
-    const cartItem = {
-      uid: Number(uid),
-      id: perfume.pId || perfume.id,
-      name: perfume.name,
-      description: perfume.description,
-      gender: perfume.gender,
-      price: perfume.price,
-      imageurl: perfume.imageUrl || perfume.imageurl,
-    };
+    this.perfumeService.getCartItems(uid).subscribe({
+      next: (cartItems: any[]) => {
+        const existingItem = cartItems.find((item) => item.id === perfume.id);
 
-    this.perfumeService.addtocart(cartItem).subscribe({
-      next: (response) => {
-        this.showToastMessage('✅ Perfume added to cart successfully!', 'success');
+        if (existingItem) {
+          const updatedItem = {
+            ...existingItem,
+            quantity: existingItem.quantity + 1,
+          };
+
+          this.perfumeService.addtocart(updatedItem).subscribe({
+            next: () => {
+              this.showToastMessage(
+                `✅ Increased quantity of ${perfume.name}`,
+                'success'
+              );
+            },
+            error: () => {
+              this.showToastMessage('❌ Failed to update cart.', 'error');
+            },
+          });
+        } else {
+          const newCartItem = {
+            uid: uid,
+            id: perfume.id,
+            name: perfume.name,
+            description: perfume.description,
+            gender: perfume.gender,
+            price: perfume.price,
+            imageurl: perfume.imageUrl || perfume.imageurl,
+            quantity: 1,
+            latestLaunch: perfume.latestLaunch,
+          };
+
+          this.perfumeService.addtocart(newCartItem).subscribe({
+            next: () => {
+              console.log(newCartItem);
+              this.showToastMessage(
+                '✅ Perfume added to cart successfully!',
+                'success'
+              );
+            },
+            error: () => {
+              this.showToastMessage(
+                '❌ Failed to add perfume to cart.',
+                'error'
+              );
+            },
+          });
+        }
       },
-      error: (error) => {
-        console.error('❌ Error adding to cart:', error);
-        this.showToastMessage('❌ Failed to add perfume to cart.', 'error');
+      error: () => {
+        this.showToastMessage('❌ Could not fetch cart details.', 'error');
       },
     });
   }
 
-  // Toast helper
+  // ✅ Toast helper
   showToastMessage(message: string, type: 'success' | 'error') {
     this.toastMessage = message;
     this.toastType = type;
     this.showToast = true;
-
-    setTimeout(() => {
-      this.showToast = false;
-    }, 3000); // Hide after 3 seconds
+    setTimeout(() => (this.showToast = false), 3000);
   }
 }

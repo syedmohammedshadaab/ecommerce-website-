@@ -1,19 +1,20 @@
-/* Background and centering */
+
+/* 🌅 Background and centering */
 .login-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #ece9e6, #ffffff);
+  background: linear-gradient(135deg, var(--almond), var(--dun));
   font-family: "Poppins", sans-serif;
 }
 
-/* Box styling */
+/* 🏠 Login Box */
 .login-box {
-  background: #ffffff;
+  background: var(--tan);
   padding: 40px 35px;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
   width: 380px;
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -21,19 +22,19 @@
 
 .login-box:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
 }
 
 /* Headings */
 .login-box h2 {
   margin-bottom: 10px;
-  color: #333;
+  color: var(--coffee);
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--raw-umber);
   font-size: 14px;
   margin-bottom: 25px;
 }
@@ -46,7 +47,7 @@
 
 .input-group label {
   display: block;
-  color: #555;
+  color: var(--coffee);
   margin-bottom: 6px;
   font-weight: 500;
   font-size: 14px;
@@ -55,16 +56,18 @@
 .input-group input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
   font-size: 15px;
   outline: none;
   transition: all 0.2s ease;
+  background-color: var(--almond);
+  color: var(--text-dark);
 }
 
 .input-group input:focus {
-  border-color: #6c63ff;
-  box-shadow: 0 0 4px rgba(108, 99, 255, 0.4);
+  border-color: var(--chamoisee);
+  box-shadow: 0 0 4px rgba(176, 137, 104, 0.5);
 }
 
 /* Error message */
@@ -74,26 +77,28 @@
   margin-bottom: 10px;
 }
 
-/* Button */
+/* Buttons */
 button {
   width: 100%;
   padding: 12px;
-  background: #6c63ff;
+  background: linear-gradient(90deg, var(--chamoisee), var(--tan));
   border: none;
-  border-radius: 8px;
-  color: white;
+  border-radius: 10px;
+  color: var(--text-dark);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 button:hover {
-  background: #5a54e6;
+  transform: scale(1.03);
+  background: linear-gradient(90deg, var(--tan), var(--almond));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 button:disabled {
-  background: #ccc;
+  background: #d2bba0ff;
   cursor: not-allowed;
 }
 
@@ -101,11 +106,11 @@ button:disabled {
 .signup-text {
   margin-top: 15px;
   font-size: 14px;
-  color: #555;
+  color: var(--coffee);
 }
 
 .signup-text a {
-  color: #6c63ff;
+  color: var(--chamoisee);
   text-decoration: none;
   font-weight: 500;
 }
@@ -114,10 +119,61 @@ button:disabled {
   text-decoration: underline;
 }
 
-/* Responsive */
+/* 🌟 Toast Notification Top-right */
+.toast-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1055;
+  min-width: 300px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--text-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.5s ease-in-out;
+}
+
+.toast-message.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-message.success {
+  background-color: var(--chamoisee);
+}
+
+.toast-message.error {
+  background-color: #dc3545;
+}
+
+/* Toast animation (optional) */
+.toast-message.show {
+  animation: fadeInRight 0.4s ease;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 📱 Responsive */
 @media (max-width: 420px) {
   .login-box {
     width: 90%;
     padding: 30px 25px;
+  }
+
+  button {
+    padding: 10px;
+    font-size: 0.95rem;
   }
 }

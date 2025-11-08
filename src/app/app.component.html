@@ -1,60 +1,112 @@
-<nav class="navbar navbar-expand-lg perfume-navbar fixed-top shadow-sm">
+<nav class="navbar navbar-expand-lg perfume-navbar fixed-top shadow-lg p-3">
   <div class="container">
-    <!-- 🌸 Brand -->
-    <a class="navbar-brand fw-bold fs-3 perfume-brand" routerLink="/">
-      <i class="bi bi-bag-heart-fill me-2"></i> Perfume<span class="text-dark">Store</span>
+    <!-- Brand -->
+    <a
+      class="navbar-brand fw-bold fs-3 perfume-brand text-gradient"
+      routerLink="/"
+    >
+      <i class="bi bi-bag-heart-fill me-2"></i> Perfume<span class="text-dark"
+        >Store</span
+      >
     </a>
 
-    <!-- 🍔 Toggle Button -->
+    <!-- Toggle button -->
     <button
       class="navbar-toggler border-0"
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#navbarNav"
-      aria-controls="navbarNav"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
     >
-      <i class="bi bi-list fs-1 text-primary"></i>
+      <i class="bi bi-list fs-1 text-gradient-hover"></i>
     </button>
 
-    <!-- 🔗 Navbar Links -->
+    <!-- Navbar links -->
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item mx-2">
-          <a class="nav-link nav-hover fw-semibold" routerLink="/home" routerLinkActive="active-link">Home</a>
+          <a
+            class="nav-link nav-hover fw-semibold"
+            routerLink="/home"
+            routerLinkActive="active-link"
+            >Home</a
+          >
         </li>
+
         <li class="nav-item mx-2">
-          <a class="nav-link nav-hover fw-semibold" routerLink="/perfumes" routerLinkActive="active-link">Perfumes</a>
+          <a
+            class="nav-link nav-hover fw-semibold"
+            routerLink="/perfumes"
+            routerLinkActive="active-link"
+            >Perfumes</a
+          >
         </li>
+
         <li class="nav-item mx-2">
-          <a class="nav-link nav-hover d-flex align-items-center fw-semibold" routerLink="/cart" routerLinkActive="active-link">
+          <a
+            class="nav-link nav-hover d-flex align-items-center fw-semibold"
+            routerLink="/cart"
+            routerLinkActive="active-link"
+          >
             <i class="bi bi-cart3 me-1"></i> Cart
           </a>
         </li>
+
         <li class="nav-item mx-2">
-          <a class="nav-link nav-hover d-flex align-items-center fw-semibold" routerLink="/search-perfume" routerLinkActive="active-link">
+          <a
+            class="nav-link nav-hover d-flex align-items-center fw-semibold"
+            routerLink="/search-perfume"
+            routerLinkActive="active-link"
+          >
             <i class="bi bi-search me-1"></i> Search
           </a>
         </li>
 
-        <!-- ✨ Buttons -->
-        <li class="nav-item ms-3">
-          <a class="btn btn-outline-primary fw-semibold px-4 rounded-pill hover-btn-outline" routerLink="/signup">
+        <!-- Show username if logged in -->
+        <li *ngIf="username" class="nav-item mx-2">
+          <div
+            class="user-card d-flex align-items-center px-3 py-1 rounded-3 shadow-sm"
+          >
+            <i class="bi bi-person-circle me-2"></i>
+            {{ username }}
+          </div>
+        </li>
+
+        <!-- Signup & Login -->
+        <li *ngIf="!username" class="nav-item ms-3">
+          <a
+            class="btn btn-outline-gradient fw-semibold px-4 rounded-pill hover-btn-outline"
+            routerLink="/signup"
+          >
             <i class="bi bi-person-plus me-1"></i> Signup
           </a>
         </li>
-        <li class="nav-item ms-2">
-          <a class="btn btn-primary fw-semibold px-4 rounded-pill hover-btn" routerLink="/login">
+
+        <li *ngIf="!username" class="nav-item ms-2">
+          <a
+            class="btn btn-gradient fw-semibold px-4 rounded-pill hover-btn"
+            routerLink="/login"
+          >
             <i class="bi bi-box-arrow-in-right me-1"></i> Login
           </a>
+        </li>
+
+        <!-- Logout button -->
+        <li *ngIf="username" class="nav-item ms-2">
+          <button
+            class="btn btn-outline-danger fw-semibold px-4 rounded-pill hover-btn-outline"
+            (click)="logout()"
+          >
+            <i class="bi bi-box-arrow-right me-1"></i> Logout
+          </button>
         </li>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- 🧾 Page Content -->
+<!-- Page content -->
 <div class="container mt-5 pt-5">
   <router-outlet></router-outlet>
 </div>
+
+<app-footer></app-footer>
